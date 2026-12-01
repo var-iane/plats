@@ -22,9 +22,8 @@
 
 	let pinnedWrapper, ownerFrame, parcelCell;
 	let usMap, horizonLabel, horizonDot, ownerNote, distances, units;
-	let subhead1, subhead2;
-	let other, otherParcels, internationalNote, internationalParcels;
-	let cap1, cap2, cap3, cap4, cap5, cap6, cap7, cap8, cap9, cap10, cap11, cap12, cap13;
+	let subhead1, subhead2, subhead3;
+	let internationalNote, internationalParcels;
 
 	let ownerLayers = $state([]);
 	let parcelLayers = $state([]);
@@ -36,7 +35,7 @@
 			scrollTrigger: {
 				trigger: pinnedWrapper,
 				start: 'top top',
-				end: () => '+=' + Math.min(Math.max(window.innerHeight * 8, 5200), 8800),
+				end: () => '+=' + tl.duration() * window.innerHeight * 0.12,
 				pin: true,
 				scrub: 1,
 				anticipatePin: 1,
@@ -44,14 +43,14 @@
 			}
 		});
 
-		if (import.meta.env.DEV) {
-			ownerFrame.addEventListener('click', (e) => {
-				const r = ownerFrame.getBoundingClientRect();
-				console.log(
-					`x: ${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}, y: ${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}`
-				);
-			});
-		}
+		// if (import.meta.env.DEV) {
+		// 	ownerFrame.addEventListener('click', (e) => {
+		// 		const r = ownerFrame.getBoundingClientRect();
+		// 		console.log(
+		// 			`x: ${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}, y: ${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}`
+		// 		);
+		// 	});
+		// }
 
 		const BEAT = 6;
 		const DIM = 0.15;
@@ -62,7 +61,6 @@
 		// beat 1: owner map + distance-band points
 		tl.to([subhead1, usMap, horizonLabel, horizonDot], { opacity: 1, duration: 3 }, 0)
 			.to([ownerNote, distances], { opacity: 1, duration: 3 }, 6)
-			.to({}, { duration: 20 });
 
 		// beat 2: transition
 		tl.addLabel('transition', 20)
@@ -72,7 +70,6 @@
 				'transition'
 			)
 			.to([subhead2, parcelCell, units], { opacity: 1, duration: 3 }, 'transition+=1')
-			.to({}, { duration: 5 });
 
 		// beat 3: city clusters
 		tl.addLabel('citiesStart', 'transition+=10');
@@ -102,19 +99,17 @@
 				{ opacity: 1, duration: 3 },
 				'allOn'
 			)
-			.to({}, { duration: 6 })
 
-			.addLabel('international', 'allOn+=9')
+			.addLabel('international', 'allOn+=16')
 			.to(
-				[usMap, other, ...labels, ...ownerLayers, ...parcelLayers],
+				[subhead2, usMap, ...labels, ...ownerLayers, ...parcelLayers],
 				{ opacity: 0, duration: 3 },
 				'international'
 			)
-			.to(internationalParcels, { opacity: 1, duration: 2 }, 'international+=2')
-			.to(internationalNote, { opacity: 1, duration: 2 }, `international+=2`)
-			.to({}, { duration: 10 });
+			.to([subhead3, internationalParcels, internationalNote], { opacity: 1, duration: 2 }, 'international+=2')
+			.to({}, { duration: 12 });
 
-		window.addEventListener('load', () => ScrollTrigger.refresh());
+		tl.scrollTrigger.refresh();
 
 		return () => {
 			tl.scrollTrigger?.kill();
@@ -126,13 +121,16 @@
 <div class="wrapper" bind:this={pinnedWrapper}>
 	<div class="subhead-box">
 		<p class="subhead" bind:this={subhead1}>
-			80% of buyers lived <span style="color: #ca6e56; font-weight: 500"
+			Most Horizon City buyers weren't locals. 80% of them lived <span style="color: #ca6e56; font-weight: 500"
 				>at least 500 miles away</span
-			>.
+			>  at the time of purchase.
 		</p>
 		<p class="subhead" bind:this={subhead2}>
-			Buyers in <span style="font-weight: 500">different places</span> were sold
-			<span style="font-weight: 500">different inventory</span>.
+			Buyers from <span style="font-weight: 500">the same city</span> often bought
+			<span style="font-weight: 500">lots in the same neighborhoods</span>... forming strange little districts before anyone even lived there.
+		</p>
+		<p class="subhead" bind:this={subhead3}>
+			People bought in from around the world, often in those same odd regional clusters.
 		</p>
 	</div>
 
@@ -180,8 +178,7 @@
 			{/each}
 
 			<p class="international-note" bind:this={internationalNote}>
-				<span style="color: #ff6b5a; font-weight: 600;">Even all around the world</span>: <br>Buyers
-				included military stationed overseas; residents of Guam, Germany, Japan.
+				<span style="color: #ff6b5a">Military stations overseas, Guam, Germany, Japan, Mexico, Australia...</span>
 			</p>
 		</div>
 	</div>
@@ -297,9 +294,9 @@
 	.subhead {
 		position: absolute;
 		inset: 0;
-		font-size: clamp(1rem, 2vh, 1.5rem);
+		font-size: clamp(1rem, 1.8vh, 1.5rem);
 		font-weight: 300;
-		line-height: 1.35;
+		line-height: 1.25;
 		text-align: center;
 		text-wrap: balance;
 		opacity: 0;

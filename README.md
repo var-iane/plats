@@ -32,5 +32,12 @@ Made in Illustrator to mimic the look of a real Horizon City ad, from [this redd
 ## Other references
 _Federal Trade Commission decision against Horizon Corp_: documents [1](https://www.ftc.gov/sites/default/files/documents/commission_decision_volumes/volume-97/ftc_volume_decision_97_january_-_june_1981pages_464-563.pdf), [2](/files/documents/commission_decision_volumes/volume-97/ftc_volume_decision_97_january_-_june_1981pages_668-770.pdf), [3](lt/files/documents/commission_decision_volumes/volume-97/ftc_volume_decision_97_january_-_june_1981pages_771-911.pdf). This is where I found evidence for sales tactics (dinner parties, door-to-door, cold calls) and sales reps selling limited inventory in batches.
 
+## Sketches
+
+The pacing of the story ... here are a couple of sketches:
+
+<img src="site/static/images/process/sketch1.jpg" alt="sketch" width="500">
+<img src="site/static/images/process/sketch2.jpg" alt="sketch" width="500">
+
 ## Things left to do
 I'd like to make an explorable version of the parcel data (owner mailing address city/state/country only), probably using PMTiles + MapLibre or something similar

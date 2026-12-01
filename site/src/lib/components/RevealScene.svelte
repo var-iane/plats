@@ -7,28 +7,30 @@
 	ScrollTrigger.config({ ignoreMobileResize: true });
 
 	let pinnedWrapper;
-	let map, soldParcels, text, units, water, buildings, unbuiltParcels, roads, roadsWhite, satellite, title, codeLink;
-	let keyWrapper, soldKey, waterKey, buildingsKey, unbuiltKey;
-	let cap1, cap2, cap3, cap4, cap5, cap6, cap7;
+	let map, soldParcels, text, units, water, buildings, unbuiltParcels, roads, roadsWhite, satellite, codeLink;
+	let cap0, cap1, cap2, cap3, cap4, cap5, cap6, cap7;
 
 	onMount(() => {
 		const tl = gsap.timeline({
 			scrollTrigger: {
 				trigger: pinnedWrapper,
 				start: 'top top',
-				end: () => '+=' + Math.min(Math.max(window.innerHeight * 8, 5200), 8800),
+				end: () => '+=' + tl.duration() * window.innerHeight * 0.12,
 				pin: true,
-				scrub: 1.5,
+				scrub: 1,
 				anticipatePin: 1,
 				invalidateOnRefresh: true,
 				// markers: true,
 			}
 		});
 
-		tl.add('platMapIn', 0)
+		tl.add('transitionIn', 0)
+			.to(cap0, { opacity: 1, duration: 3 }, 'transitionIn')
+			.add('platMapIn', 'transitionIn+=11')
 			.to(text, { opacity: 1, duration: 3 }, 'platMapIn')
 			.to(units, { opacity: 1, duration: 3 }, 'platMapIn')
 			.to(roads, { opacity: 1, duration: 3 }, 'platMapIn')
+			.to(cap0, { opacity: 0, duration: 2 }, 'platMapIn')
 			.to(cap1, { opacity: 1, duration: 3 }, 'platMapIn')
 			.add('soldIn', 'platMapIn+=11')
 			.to(soldParcels, { opacity: 1, duration: 3 }, 'soldIn')
@@ -69,7 +71,7 @@
 			// .fromTo(title, { y: '70vh' }, { y: '-150vh', duration: 15, ease: 'power1.in' }, 'endTitle')
 			.to(codeLink, { opacity: 1, duration: 2 }, 'lastBeat+=20');
 		
-		window.addEventListener('load', () => ScrollTrigger.refresh());
+		tl.scrollTrigger.refresh();
 
 		return () => { 
 			tl.scrollTrigger.kill();
@@ -81,17 +83,21 @@
 <div class="wrapper" bind:this={pinnedWrapper}>
 	<div class="content-container">
 		<div class="caption-box">
+			<div class="caption" bind:this={cap0}>
+				<p>In the end, it didn't matter who bought where.</p> <p>It was all a scam.</p>
+			</div>
 			<div class="caption" bind:this={cap1}>
-				<p>The company's plat maps looked like official development plans.</p><p>Buyers saw lots tucked in quiet cul-de-sacs, near planned schools and shopping centers, and believed Horizon was building out the whole area.</p>
+				<p>The company's marketing maps looked like official development plans.</p> <p>Buyers thought they were investing in a budding community, with planned schools and shopping centers.</p>
 			</div>
 			<div class="caption" bind:this={cap2}>
-				<p>36,000 people bought <span style="color: #d68c3f; font-weight: bold;">over 100,000 lots</span>.</p>
+				<p>All of these lots—<span style="color: #d68c3f; font-weight: bold;">over 100,000 of them</span>—have an owner somewhere.</p>
 			</div>
 			<div class="caption" bind:this={cap3}>
-				<p>Horizon ultimately developed one small area, around an 18-hole golf course.</p><p><span style="color: #01bfc3; font-weight: bold;">Buildings</span> went up only where <span style="color: #3083bd; font-weight: bold;">water</span> was available.</p>
+				<p>Ultimately, Horizon Corporation developed one small southwest area, around an 18-hole golf course.</p>
+				<p><span style="color: #01bfc3; font-weight: bold;">Buildings</span> went up only where <span style="color: #3083bd; font-weight: bold;">water</span> was available.</p>
 			</div>
 			<div class="caption" bind:this={cap4}>
-				<p>Utilities and paved roads never reached the rest.</p><p><span style="color: #525263; font-weight: bold;">90,000 lots</span> have never been developed.</p>
+				<p>The company never bothered to expand utilities or pave the rest of the roads. It would be cost-prohibitive for individual owners to wire their own infrastructure, so <span style="color: #525263; font-weight: bold;">90,000 lots</span> have never been developed.</p>
 			</div>
 			<p class="caption" bind:this={cap5}>
 				This is Horizon City today.
@@ -229,7 +235,7 @@
 	}
 
 	p {
-		margin: 0 0 0.25rem 0;
+		margin: 0 0 0.5rem 0;
 		text-wrap: balance;
 	}
 

@@ -16,8 +16,8 @@
 		roads,
 		platMap,
 		vintageMap;
-	let title, subhead;
-	let intro, outro, cap1, cap2, cap3, cap4, cap5, cap6, cap7, cap8;
+	let title, subtitle, opening;
+	let intro, cap1, cap2, cap3, cap4, cap5, cap6, cap7, cap8;
 
 	onMount(() => {
 
@@ -25,9 +25,9 @@
 			scrollTrigger: {
 				trigger: pinnedWrapper,
 				start: 'top top',
-				end: () => '+=' + Math.min(Math.max(window.innerHeight * 8, 5200), 8800),
+				end: () => '+=' + tl.duration() * window.innerHeight * 0.12,
 				pin: true,
-				scrub: 1.5,
+				scrub: 1,
 				anticipatePin: 1,
 				invalidateOnRefresh: true,
 				// markers: true
@@ -40,7 +40,7 @@
 			.add('areamapIn', 'introIn+=7')
 			.to(areaMap, { opacity: 1, duration: 3 }, 'areamapIn')
 			.to(cap1, { opacity: 1, duration: 3 }, 'areamapIn')
-			.add('subdivisionsIn', 'areamapIn+=7')
+			.add('subdivisionsIn', 'areamapIn+=9')
 			.to(subdivisions, { opacity: 1, duration: 2 }, 'subdivisionsIn')
 			.to(cap1, { opacity: 0, duration: 2 }, 'subdivisionsIn')
 			.to(cap2, { opacity: 1, duration: 3 }, 'subdivisionsIn')
@@ -74,14 +74,16 @@
 			.to(cap8, { opacity: 1, duration: 3 }, 'vintageBeat3')
 			.add('contentRises', 'vintageBeat3+=11')
 			.to(cap8, { opacity: 0, duration: 6 }, 'contentRises')
-			.fromTo(title, { y: '60vh', xPercent: -50 } , { y: '-150vh', xPercent: -50, duration: 20, ease: 'power1.in' }, 'contentRises')
-			.to(map, { y: '-100vh', duration: 20, ease: 'power1.in' }, 'contentRises+=6')
+			.fromTo(opening, { y: '200vh', xPercent: -50 } , { y: '-150vh', xPercent: -50, duration: 35, ease: 'power1.in' }, 'contentRises')
+			.to(map, { y: '-100vh', duration: 35, ease: 'power1.in' }, 'contentRises+=6')
 			// .to(captionBox, { y: '-150vh', duration: 15, ease: 'power1.in' }, 'contentRises')
 			.to(pinnedWrapper, { backgroundColor: '#ffffff', duration: 5, ease: 'none' }, 'contentRises+=6')
 			.to(platMap, { opacity: 1, duration: 6 }, 'contentRises+=8')
-			.to(vintageMap, { opacity: 0, duration: 6 }, 'contentRises+=8');
+			.to(vintageMap, { opacity: 0, duration: 6 }, 'contentRises+=8')
+			// .fromTo(subtitle, { y: '60vh', xPercent: -50 } , { y: '-150vh', xPercent: -50, duration: 25, ease: 'power1.in' }, 'contentRises+=6');
+			// .to(subtitle, { opacity: 1, duration: 6 }, 'contentRises+=25');
 		
-		window.addEventListener('load', () => ScrollTrigger.refresh());
+		tl.scrollTrigger.refresh();
 		
 		return () => { 
 			tl.scrollTrigger.kill();
@@ -128,25 +130,28 @@
 			<p class="caption" bind:this={cap1}>
 				In the 1960s, a company called the Horizon Corporation acquired a stretch of Chihuahuan desert east of El Paso, Texas.
 			</p>
-			<p class="caption" bind:this={cap2}>It split it into subdivisions...</p>
+			<p class="caption" bind:this={cap2}>It split it into <span style="font-weight: 500">subdivisions</span>...</p>
 			<p class="caption" bind:this={cap3}>
-				split those into hundreds of units...
+				split those into <span style="font-weight: 500">hundreds of units</span>...
 			</p>
 			<p class="caption" bind:this={cap4}>
-				and those into thousands of lots.
+				and those into <span style="font-weight: 500">thousands of lots</span>.
 			</p>
 			<p class="caption" bind:this={cap5}>
-				It bulldozed an entire network of streets and cul-de-sacs into the desert scrub.
+				It bulldozed an <span style="font-weight: 500">entire network of streets and cul-de-sacs</span> into the desert scrub.
 			</p>
 			<p class="caption" bind:this={cap6}>
-				Glossy ads pitched Horizon City as a wise investment: a chance to own profitable land in the booming Southwest.
+				Glossy ads pitched "Horizon City" as a wise investment: a chance to own profitable land in the booming Southwest.
 			</p>
 			<p class="caption" bind:this={cap7}>
-				Sales reps went door-to-door and hosted dinner parties, targeting buyers who lived too far away to see for themselves.
+				Sales reps went door-to-door and hosted dinner parties, targeting buyers who lived <span style="font-weight: 500">too far away to see for themselves</span>.
 			</p>
-			<p class="caption" bind:this={cap8}>Over 100,000 parcels were sold.</p>
+			<p class="caption" bind:this={cap8}>Over 100,000 parcels were sold to nearly 40,000 people.</p>
 		 </div>
-	<h1 bind:this={title}>Phantom<br>Plats</h1>
+		<div class="opening" bind:this={opening}>
+			<h1 bind:this={title}>Phantom<br>Plats</h1>
+			<h2 bind:this={subtitle}>Who owns a slice of the desert?</h2>
+		</div>
 	</div>
 </div>
 
@@ -232,22 +237,13 @@
 		text-align: center;
 	}
 
-	.outro {
+	.opening {
 		position: absolute;
-		inset: 0;
-		top: 50%;
+		bottom: 0;
 		left: 50%;
-		transform: translate(-50%, -50%);
-		width: clamp(300px, 70dvw, 800px);
-		font-family: 'Host Grotesk', sans-serif;
-		font-weight: 300;
-		font-size: 1rem;
-		opacity: 0;
-		z-index: 4;
-	}
-
-	.outro p {
-		margin-block: 1.5rem;
+		width: fit-content;
+		/* transform: translate(-50%); */
+		z-index: 5;
 	}
 
 	h1 {
@@ -257,13 +253,32 @@
 		font-size: clamp(2rem, 20vw, 8rem);
 		line-height: 1;
 		color: white;
-		-webkit-text-stroke: 1px black;
-		position: absolute;
+		-webkit-text-stroke: 2px black;
+		paint-order: stroke fill;
+		/* position: absolute;
 		bottom: 0;
 		left: 50%;
-		width: fit-content;
+		width: fit-content; */
 		/* transform: translate(-50%); */
-		z-index: 5;
+		/* z-index: 5; */
+	}
+
+	h2 {
+		font-family: 'Josefin Sans';
+		font-style: italic;
+		font-weight: 400;
+		font-size: clamp(1.5rem, 10vw, 5rem);
+		line-height: 1;
+		color: white;
+		-webkit-text-stroke: 2px black;
+		paint-order: stroke fill;
+		/* position: absolute;
+		bottom: 0;
+		left: 50%;
+		width: fit-content; */
+		/* transform: translate(-50%); */
+		/* z-index: 5; */
+		margin-top: 50rem;
 	}
 
 </style>

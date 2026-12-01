@@ -13,7 +13,7 @@
 			scrollTrigger: {
 				trigger: pinnedWrapper,
 				start: 'top top',
-				end: () => '+=' + Math.min(Math.max(window.innerHeight * 1.2, 700), 1200),
+				end: () => '+=' + tl.duration() * window.innerHeight * 0.12,
 				pin: true,
 				scrub: 1,
 				anticipatePin: 1,
@@ -21,9 +21,14 @@
 			}
 		});
 
-		tl.from([intro, examples], { opacity: 0, duration: 2 }, 0).to({}, { duration: 10 });
+		// tl.from([intro, examples], { opacity: 0, duration: 2 }, 0)
+		// .to({}, { duration: 10 });
 
-		window.addEventListener('load', () => ScrollTrigger.refresh());
+		tl.from([intro], { opacity: 0, duration: 2 }, 0)
+		.to({}, { duration: 8 })
+		.fromTo(examples, { opacity: 0 }, { opacity: 1, duration: 2 });
+
+		tl.scrollTrigger.refresh();
 
 		return () => {
 			tl.scrollTrigger?.kill();
@@ -34,22 +39,19 @@
 
 <div class="wrapper" bind:this={pinnedWrapper}>
 	<div class="intro" bind:this={intro}>
-		<h2>Artificial enclaves</h2>
+		<h2>Artificial neighborhoods</h2>
 		<p>
-			Why were buyers in different places sold different inventory?
+			How did these owner enclaves emerge before anyone had even stepped foot in Horizon City?
 		</p>
 		<p>
-			Sales reps were given a limited batch of lots to sell at a time — say, certain blocks
-			within a specific unit of a subdivision. Horizon had sales offices across the U.S. and abroad,
-			so a rep's territory influenced which customers could buy where.
+			Sales reps were given a limited batch of lots to sell at a time — say, certain blocks within a specific unit of a subdivision. Horizon had sales offices across the U.S. and abroad, so a rep's territory influenced which customers could buy where.
 		</p>
 		<p>
 			At sales dinner parties, reps were known to open envelopes ("and here are tonight's lots!")
-			and warn attendees that these choice parcels could be gone by morning.
+			and warn attendees that these choice parcels could be gone by morning, driving demand for that particular selection of inventory.
 		</p>
 		<p>
-			This is the likeliest explanation for what's visible in the ownership data: pockets of buyers
-			from the same place, a mini-Minneapolis in one unit, a New New York in the next.
+			This is the likeliest explanation for what's visible in the ownership data: pockets of buyers from the same place, a mini-Minneapolis in one unit, a New New York in the next.
 		</p>
 	</div>
 
@@ -83,7 +85,6 @@
 					<em>Units 3, 6, 15, 17, 34</em>
 				</li>
 			</ul>
-			
 		</figure>
 
 		<figure class="example">
@@ -95,25 +96,25 @@
 				/>
 				<h3>Mountain Vista<br />subdivision</h3>
 			</div>
-				<div class="map">
-					<img
-						class="zoom mountain-vista-zoom"
-						src={`${base}/images/zooms/subdivision-enclaves_mountain-vista.png`}
-						alt="Parcels in Mountain Vista colored by owner residence"
-					/>
-				</div>
-				<ul class="key">
-					<li>
-						<span class="dot" style="background: #3a3b78"></span><strong>Las Vegas</strong><em
-							>Units 4, 7</em
-						>
-					</li>
-					<li>
-						<span class="dot" style="background: #1ebecf"></span><strong
-							>British Columbia, Canada</strong
-						><em>Units 5, 6</em>
-					</li>
-				</ul>
+			<div class="map">
+				<img
+					class="zoom mountain-vista-zoom"
+					src={`${base}/images/zooms/subdivision-enclaves_mountain-vista.png`}
+					alt="Parcels in Mountain Vista colored by owner residence"
+				/>
+			</div>
+			<ul class="key">
+				<li>
+					<span class="dot" style="background: #3a3b78"></span><strong>Las Vegas</strong><em
+						>Units 4, 7</em
+					>
+				</li>
+				<li>
+					<span class="dot" style="background: #1ebecf"></span><strong
+						>British Columbia, Canada</strong
+					><em>Units 5, 6</em>
+				</li>
+			</ul>
 		</figure>
 
 		<figure class="example">
@@ -126,40 +127,40 @@
 				<h3>Horizon City Estates<br />subdivision</h3>
 			</div>
 
-				<div class="map">
-					<img
-						class="zoom horizon-city-estates-zoom"
-						src={`${base}/images/zooms/subdivision-enclaves_horizon-city-estates.png`}
-						alt="Parcels in Horizon City Estates colored by owner residence"
-					/>
-				</div>
-				<ul class="key">
-					<li>
-						<span class="dot" style="background: #d326be"></span><strong>Birmingham</strong><em
-							>Unit 55</em
-						>
-					</li>
-					<li>
-						<span class="dot" style="background: #9966cc"></span><strong>Portland</strong><em
-							>Unit 59</em
-						>
-					</li>
-					<li>
-						<span class="dot" style="background: #e73f74"></span><strong>Chicago</strong><em
-							>Unit 73</em
-						>
-					</li>
-					<li>
-						<span class="dot" style="background: #94a800"></span><strong>Phoenix</strong><em
-							>Unit 68</em
-						>
-					</li>
-					<li>
-						<span class="dot" style="background: #ffa600"></span><strong>New York City</strong><em
-							>Units 27-33</em
-						>
-					</li>
-				</ul>
+			<div class="map">
+				<img
+					class="zoom horizon-city-estates-zoom"
+					src={`${base}/images/zooms/subdivision-enclaves_horizon-city-estates.png`}
+					alt="Parcels in Horizon City Estates colored by owner residence"
+				/>
+			</div>
+			<ul class="key">
+				<li>
+					<span class="dot" style="background: #d326be"></span><strong>Birmingham</strong><em
+						>Unit 55</em
+					>
+				</li>
+				<li>
+					<span class="dot" style="background: #9966cc"></span><strong>Portland</strong><em
+						>Unit 59</em
+					>
+				</li>
+				<li>
+					<span class="dot" style="background: #e73f74"></span><strong>Chicago</strong><em
+						>Unit 73</em
+					>
+				</li>
+				<li>
+					<span class="dot" style="background: #94a800"></span><strong>Phoenix</strong><em
+						>Unit 68</em
+					>
+				</li>
+				<li>
+					<span class="dot" style="background: #ffa600"></span><strong>New York City</strong><em
+						>Units 27-33</em
+					>
+				</li>
+			</ul>
 		</figure>
 	</div>
 </div>
