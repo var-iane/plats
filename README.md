@@ -34,7 +34,7 @@ _Federal Trade Commission decision against Horizon Corp_: documents [1](https://
 
 ## Sketches
 
-The pacing of the story ... here are a couple of sketches:
+I drafted several storyboards to try to get the pacing down... here are a couple of sketches:
 
 <img src="site/static/images/process/sketch1.jpg" alt="sketch" width="500">
 <img src="site/static/images/process/sketch2.jpg" alt="sketch" width="500">
