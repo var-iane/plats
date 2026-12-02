@@ -39,23 +39,23 @@
 			.add('waterIn', 'soldIn+=11')
 			.to(water, { opacity: 1, duration: 2 }, 'waterIn')
 			.to(buildings, { opacity: 1, duration: 2 }, 'waterIn')
-			.to(soldParcels, { opacity: 0.1, duration: 2 }, 'waterIn')
+			.to(soldParcels, { opacity: 0.2, duration: 2 }, 'waterIn')
 			.to(cap2, { opacity: 0, duration: 2 }, 'waterIn')
 			.to(cap3, { opacity: 1, duration: 3 }, 'waterIn')
-			.add('unbuiltIn', 'waterIn+=20')
+			.add('unbuiltIn', 'waterIn+=15')
 			.to(unbuiltParcels, { opacity: 1, duration: 6 }, 'unbuiltIn')
 			.to(soldParcels, { opacity: 0, duration: 2 }, 'unbuiltIn')
 			.to(water, { opacity: 0, duration: 2 }, 'unbuiltIn')
 			.to(cap3, { opacity: 0, duration: 2 }, 'unbuiltIn')
-			.to(cap4, { opacity: 1, duration: 6 }, 'unbuiltIn')
-			.add('satellitePartIn', 'unbuiltIn+=20')
-			.to(satellite, { opacity: 0.3, duration: 10 }, 'satellitePartIn')
-			.to(unbuiltParcels, { opacity: 0.3, duration: 10 }, 'satellitePartIn')
+			.to(cap4, { opacity: 1, duration: 3 }, 'unbuiltIn')
+			.add('satellitePartIn', 'unbuiltIn+=15')
+			.to(satellite, { opacity: 0.3, duration: 15 }, 'satellitePartIn')
+			.to(unbuiltParcels, { opacity: 0.3, duration: 15 }, 'satellitePartIn')
 			.to(units, { opacity: 0, duration: 2 }, 'satellitePartIn')
 			.to(text, { opacity: 0, duration: 2 }, 'satellitePartIn')
 			.to(roads, { opacity: 0, duration: 6 }, 'satellitePartIn+=2')
 			.to(roadsWhite, { opacity: 1, duration: 6 }, 'satellitePartIn+=2')
-			.add('satelliteFullIn', 'satellitePartIn+=20')
+			.add('satelliteFullIn', 'satellitePartIn+=15')
 			.to(satellite, { opacity: 1, duration: 10 }, 'satelliteFullIn')
 			.to(unbuiltParcels, { opacity: 0, duration: 10 }, 'satelliteFullIn')
 			.to(cap4, { opacity: 0, duration: 2 }, 'satelliteFullIn')
@@ -88,14 +88,14 @@
 				<p>The company's marketing maps looked like official development plans.</p> <p>Buyers thought they were investing in a budding community, with planned schools and shopping centers.</p>
 			</div>
 			<div class="caption" bind:this={cap2}>
-				<p>All of these lots—<span style="color: #d68c3f; font-weight: bold;">over 100,000 of them</span>—have an owner somewhere.</p>
+				<p>They snapped up <span style="color: #d68c3f; font-weight: bold;">all of these lots</span>—over 100,000 of them.</p>
 			</div>
 			<div class="caption" bind:this={cap3}>
-				<p>In the end, Horizon Corporation developed only one small southwest area, around an 18-hole golf course.</p>
-				<p><span style="color: #01bfc3; font-weight: bold;">Buildings</span> went up only where <span style="color: #3083bd; font-weight: bold;">water</span> was available.</p>
+				<p>But in the end, Horizon Corporation developed only one small southwest area, around an 18-hole golf course.</p>
+				<p><span style="color: #01bfc3; font-weight: bold;">Buildings</span> could go up only where <span style="color: #3083bd; font-weight: bold;">water infrastructure</span> was available.</p>
 			</div>
 			<div class="caption" bind:this={cap4}>
-				<p>The company never bothered to expand utilities or pave the rest of the roads. And because it would be cost-prohibitive for individual owners to wire their own infrastructure, <span style="color: #525263; font-weight: bold;">90,000 lots</span> have never been developed.</p>
+				<p>The company didn't bother to expand utilities or pave the rest of the roads, so <span style="color: #525263; font-weight: bold;">90,000 lots</span> have never been developed.</p> <p>They're each still owned by someone, somewhere.</p>
 			</div>
 			<p class="caption" bind:this={cap5}>
 				This is Horizon City today.
@@ -150,7 +150,7 @@
 
 		</div>
 		<!-- <h1 bind:this={title}>Phantom Plats</h1> -->
-		<p class="code-link" bind:this={codeLink}>See the methods for this project <a href="https://github.com/var-iane/plats" target="_blank">here</a></p>
+		<p class="code-link" bind:this={codeLink}>See the methods <a href="https://github.com/var-iane/plats" target="_blank">here</a></p>
 	</div>
 </div>
 
@@ -174,7 +174,7 @@
 		align-items: center;
 		justify-content: center;
 		width: 100%;
-		height: 90vh;
+		height: 95vh;
 		max-width: 100%;
 		gap: 1.5rem;
 		z-index: 0;
@@ -205,7 +205,7 @@
 	.caption-box {
 		position: relative;
 		flex-shrink: 0;
-		width: clamp(325px, 70dvw, 750px);
+		width: clamp(325px, 80dvw, 850px);
 		height: auto;
 		min-height: 4rem;
 		z-index: 3;
@@ -216,7 +216,7 @@
 		position: absolute;
 		top: 0;
 		left: 0;
-		width: clamp(325px, 80dvw, 750px);
+		width: clamp(325px, 80dvw, 850px);
 		font-family: 'Epilogue', 'Host Grotesk', serif;
 		font-weight: 300;
 		font-size: clamp(1rem, 1.7vh, 1.5rem);
@@ -239,6 +239,11 @@
 
 	a {
 		color: #d48169;
+		text-underline-offset: 3px;
+	}
+
+	a:hover {
+		text-underline-offset: 4px;
 	}
 
 	.key-wrapper {

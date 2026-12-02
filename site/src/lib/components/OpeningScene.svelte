@@ -89,21 +89,18 @@
 			.to(cap8, { opacity: 0, duration: 6 }, 'contentRises')
 			.fromTo(
 				opening,
-				{ y: '200vh', xPercent: -50 },
+				{ y: '80vh', xPercent: -50 },
 				{ y: '-150vh', xPercent: -50, duration: 35, ease: 'power1.in' },
 				'contentRises'
 			)
 			.to(map, { y: '-100vh', duration: 35, ease: 'power1.in' }, 'contentRises+=6')
-			// .to(captionBox, { y: '-150vh', duration: 15, ease: 'power1.in' }, 'contentRises')
 			.to(
 				pinnedWrapper,
 				{ backgroundColor: '#ffffff', duration: 5, ease: 'none' },
 				'contentRises+=6'
 			)
-			.to(platMap, { opacity: 1, duration: 6 }, 'contentRises+=8')
-			.to(vintageMap, { opacity: 0, duration: 6 }, 'contentRises+=8');
-		// .fromTo(subtitle, { y: '60vh', xPercent: -50 } , { y: '-150vh', xPercent: -50, duration: 25, ease: 'power1.in' }, 'contentRises+=6');
-		// .to(subtitle, { opacity: 1, duration: 6 }, 'contentRises+=25');
+			.to(platMap, { opacity: 1, duration: 6 }, 'contentRises+=3')
+			.to(vintageMap, { opacity: 0, duration: 6 }, 'contentRises+=3');
 
 		// DEBUGGING OPACITY 1
 		const t0 = performance.now();
@@ -162,7 +159,7 @@
 		</div>
 		<div class="caption-box" bind:this={captionBox}>
 			<p class="caption" bind:this={cap1}>
-				In the 1960s, a company called the Horizon Corporation acquired a stretch of Chihuahuan
+				In the 1960s, a company called Horizon Corporation acquired a stretch of Chihuahuan
 				desert east of El Paso, Texas.
 			</p>
 			<p class="caption" bind:this={cap2}>
@@ -176,11 +173,11 @@
 			</p>
 			<p class="caption" bind:this={cap5}>
 				It bulldozed an <span style="font-weight: 500"
-					>entire network of streets and cul-de-sacs</span
+					>entire network of suburban streets </span
 				> into the desert scrub.
 			</p>
 			<p class="caption" bind:this={cap6}>
-				Glossy ads pitched "Horizon City" as a wise investment: a chance to own profitable land in
+				Then came the marketing. <br><br>Glossy ads pitched "Horizon City" as a wise investment, a chance to own profitable land in
 				the booming Southwest.
 			</p>
 			<p class="caption" bind:this={cap7}>
@@ -193,7 +190,7 @@
 			</p>
 		</div>
 		<div class="opening" bind:this={opening}>
-			<h1 bind:this={title}>Phantom<br />Plats</h1>
+			<h1 bind:this={title}>Phantom<br />Plats:</h1>
 			<h2 bind:this={subtitle}>Who owns a slice of the desert?</h2>
 		</div>
 	</div>
@@ -311,7 +308,7 @@
 		font-family: 'Josefin Sans';
 		font-style: italic;
 		font-weight: 400;
-		font-size: clamp(1.5rem, 10vw, 5rem);
+		font-size: clamp(1.3rem, 9vw, 5rem);
 		line-height: 1;
 		color: white;
 		-webkit-text-stroke: 2px black;
@@ -322,6 +319,6 @@
 		width: fit-content; */
 		/* transform: translate(-50%); */
 		/* z-index: 5; */
-		margin-top: 50rem;
+		margin-top: 3rem;
 	}
 </style>
