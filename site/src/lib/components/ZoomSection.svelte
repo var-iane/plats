@@ -17,7 +17,7 @@
 				pin: true,
 				scrub: 1,
 				anticipatePin: 1,
-				invalidateOnRefresh: true
+				// invalidateOnRefresh: true
 			}
 		});
 
@@ -27,8 +27,6 @@
 		tl.from([intro], { opacity: 0, duration: 2 }, 0)
 		.to({}, { duration: 8 })
 		.fromTo(examples, { opacity: 0 }, { opacity: 1, duration: 2 });
-
-		tl.scrollTrigger.refresh();
 
 		return () => {
 			tl.scrollTrigger?.kill();

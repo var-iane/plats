@@ -23,11 +23,11 @@ DBSCAN clustering with `scikit-learn` to determine geographic clusters of owners
 ### Subdivision/unit map
 I needed an accurate subdivision/unit map to look for any relationship between owner residence and lot location. Georeferencing turned out not to be accurate enough, so I ended up hand-tracing [this unit map](https://static1.squarespace.com/static/5bae636ee8ba44ab215d2340/t/5bb3cd6a652dea9d64f16cf8/1538510190046/Overview.jpg) from the [HCIA website](https://www.horizoncommunities.com/maps-links) in vector software
 
-### Water lines map
-Traced from [here](https://static1.squarespace.com/static/5bae636ee8ba44ab215d2340/t/5bb283bde79c70974eaa4050/1538425793019/Water-Sewage-Map2.jpg), also from the [HCIA website](https://www.horizoncommunities.com/maps-links)
-
 ### Vintage marketing map
 Made in Illustrator to mimic the look of a real Horizon City ad, from [this reddit post](https://www.reddit.com/r/ElPaso/comments/1i3zz76/ghost_lots_of_horizon_city/)
+
+### Water lines map
+Traced from [here](https://static1.squarespace.com/static/5bae636ee8ba44ab215d2340/t/5bb283bde79c70974eaa4050/1538425793019/Water-Sewage-Map2.jpg), also from the [HCIA website](https://www.horizoncommunities.com/maps-links)
 
 ## Other references
 _Federal Trade Commission decision against Horizon Corp_: documents [1](https://www.ftc.gov/sites/default/files/documents/commission_decision_volumes/volume-97/ftc_volume_decision_97_january_-_june_1981pages_464-563.pdf), [2](/files/documents/commission_decision_volumes/volume-97/ftc_volume_decision_97_january_-_june_1981pages_668-770.pdf), [3](lt/files/documents/commission_decision_volumes/volume-97/ftc_volume_decision_97_january_-_june_1981pages_771-911.pdf). This is where I found evidence for sales tactics (dinner parties, door-to-door, cold calls) and sales reps selling limited inventory in batches.

@@ -70,8 +70,6 @@
 			// .to(map, { y: '-100vh', duration: 15, ease: 'power1.in' }, 'endTitle+=5')
 			// .fromTo(title, { y: '70vh' }, { y: '-150vh', duration: 15, ease: 'power1.in' }, 'endTitle')
 			.to(codeLink, { opacity: 1, duration: 2 }, 'lastBeat+=20');
-		
-		tl.scrollTrigger.refresh();
 
 		return () => { 
 			tl.scrollTrigger.kill();
@@ -84,7 +82,7 @@
 	<div class="content-container">
 		<div class="caption-box">
 			<div class="caption" bind:this={cap0}>
-				<p>In the end, it didn't matter who bought where.</p> <p>It was all a scam.</p>
+				<p>Ultimately, it didn't matter who bought where.</p> <p>It was all a scam.</p>
 			</div>
 			<div class="caption" bind:this={cap1}>
 				<p>The company's marketing maps looked like official development plans.</p> <p>Buyers thought they were investing in a budding community, with planned schools and shopping centers.</p>
@@ -93,11 +91,11 @@
 				<p>All of these lots—<span style="color: #d68c3f; font-weight: bold;">over 100,000 of them</span>—have an owner somewhere.</p>
 			</div>
 			<div class="caption" bind:this={cap3}>
-				<p>Ultimately, Horizon Corporation developed one small southwest area, around an 18-hole golf course.</p>
+				<p>In the end, Horizon Corporation developed only one small southwest area, around an 18-hole golf course.</p>
 				<p><span style="color: #01bfc3; font-weight: bold;">Buildings</span> went up only where <span style="color: #3083bd; font-weight: bold;">water</span> was available.</p>
 			</div>
 			<div class="caption" bind:this={cap4}>
-				<p>The company never bothered to expand utilities or pave the rest of the roads. It would be cost-prohibitive for individual owners to wire their own infrastructure, so <span style="color: #525263; font-weight: bold;">90,000 lots</span> have never been developed.</p>
+				<p>The company never bothered to expand utilities or pave the rest of the roads. And because it would be cost-prohibitive for individual owners to wire their own infrastructure, <span style="color: #525263; font-weight: bold;">90,000 lots</span> have never been developed.</p>
 			</div>
 			<p class="caption" bind:this={cap5}>
 				This is Horizon City today.

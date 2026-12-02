@@ -3,24 +3,15 @@
 	import { onMount } from 'svelte';
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
-	import { GSDevTools } from "gsap/GSDevTools";
-	gsap.registerPlugin(ScrollTrigger, GSDevTools);
+	gsap.registerPlugin(ScrollTrigger);
 	ScrollTrigger.config({ ignoreMobileResize: true });
 
 	let pinnedWrapper, contentContainer, captionBox;
-	let map,
-		areaMap,
-		subdivisions,
-		lots,
-		parcels,
-		roads,
-		platMap,
-		vintageMap;
+	let map, areaMap, subdivisions, lots, parcels, roads, platMap, vintageMap;
 	let title, subtitle, opening;
 	let intro, cap1, cap2, cap3, cap4, cap5, cap6, cap7, cap8;
 
 	onMount(() => {
-
 		const tl = gsap.timeline({
 			scrollTrigger: {
 				trigger: pinnedWrapper,
@@ -29,13 +20,35 @@
 				pin: true,
 				scrub: 1,
 				anticipatePin: 1,
-				invalidateOnRefresh: true,
+				invalidateOnRefresh: true // use when a tween's values depend on viewport size
 				// markers: true
 			}
 		});
 
+		gsap.set(
+			[
+				cap1,
+				cap2,
+				cap3,
+				cap4,
+				cap5,
+				cap6,
+				cap7,
+				cap8,
+				areaMap,
+				subdivisions,
+				lots,
+				parcels,
+				roads,
+				platMap,
+				vintageMap
+			],
+			{ opacity: 0 }
+		);
+		gsap.set(intro, { opacity: 1 });
+
 		tl.add('introIn', 0)
-			.to(intro, { opacity: 1, duration: 0 }, 'introIn')
+			// .to(intro, { opacity: 1, duration: 0 }, 'introIn')
 			.to(intro, { opacity: 0, duration: 3 }, 'introIn+=3')
 			.add('areamapIn', 'introIn+=7')
 			.to(areaMap, { opacity: 1, duration: 3 }, 'areamapIn')
@@ -74,21 +87,42 @@
 			.to(cap8, { opacity: 1, duration: 3 }, 'vintageBeat3')
 			.add('contentRises', 'vintageBeat3+=11')
 			.to(cap8, { opacity: 0, duration: 6 }, 'contentRises')
-			.fromTo(opening, { y: '200vh', xPercent: -50 } , { y: '-150vh', xPercent: -50, duration: 35, ease: 'power1.in' }, 'contentRises')
+			.fromTo(
+				opening,
+				{ y: '200vh', xPercent: -50 },
+				{ y: '-150vh', xPercent: -50, duration: 35, ease: 'power1.in' },
+				'contentRises'
+			)
 			.to(map, { y: '-100vh', duration: 35, ease: 'power1.in' }, 'contentRises+=6')
 			// .to(captionBox, { y: '-150vh', duration: 15, ease: 'power1.in' }, 'contentRises')
-			.to(pinnedWrapper, { backgroundColor: '#ffffff', duration: 5, ease: 'none' }, 'contentRises+=6')
+			.to(
+				pinnedWrapper,
+				{ backgroundColor: '#ffffff', duration: 5, ease: 'none' },
+				'contentRises+=6'
+			)
 			.to(platMap, { opacity: 1, duration: 6 }, 'contentRises+=8')
-			.to(vintageMap, { opacity: 0, duration: 6 }, 'contentRises+=8')
-			// .fromTo(subtitle, { y: '60vh', xPercent: -50 } , { y: '-150vh', xPercent: -50, duration: 25, ease: 'power1.in' }, 'contentRises+=6');
-			// .to(subtitle, { opacity: 1, duration: 6 }, 'contentRises+=25');
-		
-		tl.scrollTrigger.refresh();
-		
-		return () => { 
+			.to(vintageMap, { opacity: 0, duration: 6 }, 'contentRises+=8');
+		// .fromTo(subtitle, { y: '60vh', xPercent: -50 } , { y: '-150vh', xPercent: -50, duration: 25, ease: 'power1.in' }, 'contentRises+=6');
+		// .to(subtitle, { opacity: 1, duration: 6 }, 'contentRises+=25');
+
+		// DEBUGGING OPACITY 1
+		const t0 = performance.now();
+		const log = (msg) => console.log(`${(performance.now() - t0).toFixed(0)}ms  ${msg}`);
+
+		ScrollTrigger.addEventListener('refreshInit', () => log('refresh start'));
+		ScrollTrigger.addEventListener('refresh', () => log('refresh end'));
+		window.addEventListener('load', () => log('window load'));
+
+		new MutationObserver(() => {
+			if (cap1.style.opacity === '1') {
+				log(`cap1 → 1 | scrollY ${Math.round(scrollY)} | progress ${tl.progress().toFixed(3)}`);
+			}
+		}).observe(cap1, { attributes: true, attributeFilter: ['style'] });
+
+		return () => {
 			tl.scrollTrigger.kill();
 			tl.kill();
-		}
+		};
 	});
 </script>
 
@@ -128,9 +162,12 @@
 		</div>
 		<div class="caption-box" bind:this={captionBox}>
 			<p class="caption" bind:this={cap1}>
-				In the 1960s, a company called the Horizon Corporation acquired a stretch of Chihuahuan desert east of El Paso, Texas.
+				In the 1960s, a company called the Horizon Corporation acquired a stretch of Chihuahuan
+				desert east of El Paso, Texas.
 			</p>
-			<p class="caption" bind:this={cap2}>It split it into <span style="font-weight: 500">subdivisions</span>...</p>
+			<p class="caption" bind:this={cap2}>
+				It split it into <span style="font-weight: 500">subdivisions</span>...
+			</p>
 			<p class="caption" bind:this={cap3}>
 				split those into <span style="font-weight: 500">hundreds of units</span>...
 			</p>
@@ -138,18 +175,25 @@
 				and those into <span style="font-weight: 500">thousands of lots</span>.
 			</p>
 			<p class="caption" bind:this={cap5}>
-				It bulldozed an <span style="font-weight: 500">entire network of streets and cul-de-sacs</span> into the desert scrub.
+				It bulldozed an <span style="font-weight: 500"
+					>entire network of streets and cul-de-sacs</span
+				> into the desert scrub.
 			</p>
 			<p class="caption" bind:this={cap6}>
-				Glossy ads pitched "Horizon City" as a wise investment: a chance to own profitable land in the booming Southwest.
+				Glossy ads pitched "Horizon City" as a wise investment: a chance to own profitable land in
+				the booming Southwest.
 			</p>
 			<p class="caption" bind:this={cap7}>
-				Sales reps went door-to-door and hosted dinner parties, targeting buyers who lived <span style="font-weight: 500">too far away to see for themselves</span>.
+				Sales reps went door-to-door and hosted dinner parties, targeting buyers who lived <span
+					style="font-weight: 500">too far away to see for themselves</span
+				>.
 			</p>
-			<p class="caption" bind:this={cap8}>Over 100,000 parcels were sold to nearly 40,000 people.</p>
-		 </div>
+			<p class="caption" bind:this={cap8}>
+				Over 100,000 parcels were sold to nearly 40,000 people.
+			</p>
+		</div>
 		<div class="opening" bind:this={opening}>
-			<h1 bind:this={title}>Phantom<br>Plats</h1>
+			<h1 bind:this={title}>Phantom<br />Plats</h1>
 			<h2 bind:this={subtitle}>Who owns a slice of the desert?</h2>
 		</div>
 	</div>
@@ -280,5 +324,4 @@
 		/* z-index: 5; */
 		margin-top: 50rem;
 	}
-
 </style>

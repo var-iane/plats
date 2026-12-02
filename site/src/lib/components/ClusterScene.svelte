@@ -39,7 +39,7 @@
 				pin: true,
 				scrub: 1,
 				anticipatePin: 1,
-				invalidateOnRefresh: true
+				// invalidateOnRefresh: true
 			}
 		});
 
@@ -109,8 +109,6 @@
 			.to([subhead3, internationalParcels, internationalNote], { opacity: 1, duration: 2 }, 'international+=2')
 			.to({}, { duration: 12 });
 
-		tl.scrollTrigger.refresh();
-
 		return () => {
 			tl.scrollTrigger?.kill();
 			tl.kill();
@@ -126,11 +124,11 @@
 			>  at the time of purchase.
 		</p>
 		<p class="subhead" bind:this={subhead2}>
-			Buyers from <span style="font-weight: 500">the same city</span> often bought
-			<span style="font-weight: 500">lots in the same neighborhoods</span>... forming strange little districts before anyone even lived there.
+			Buyers from <span style="font-weight: 500">the same city</span> often bought lots in
+			<span style="font-weight: 500">the same neighborhoods</span>... forming strange little districts before anyone even lived there.
 		</p>
 		<p class="subhead" bind:this={subhead3}>
-			People bought in from around the world, often in those same odd regional clusters.
+			People bought in from <span style="font-weight: 500">around the world</span>. Many of them tended to cluster, too. 
 		</p>
 	</div>
 
