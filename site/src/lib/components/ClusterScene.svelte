@@ -28,7 +28,6 @@
 	let ownerLayers = $state([]);
 	let parcelLayers = $state([]);
 	let labels = $state([]);
-	let headlines = $state([]);
 
 	onMount(() => {
 		const tl = gsap.timeline({
@@ -79,7 +78,7 @@
 			tl.addLabel(at, i === 0 ? 'citiesStart' : `city${i - 1}+=${BEAT}`);
 
 			tl.to(
-				[labels[i], headlines[i], ownerLayers[i], parcelLayers[i]],
+				[labels[i], ownerLayers[i], parcelLayers[i]],
 				{ opacity: 1, duration: 2 },
 				at
 			);
@@ -88,14 +87,13 @@
 				tl.to(
 					[labels[i - 1], ownerLayers[i - 1], parcelLayers[i - 1]],
 					{ opacity: DIM, duration: 2 },
-					at
-				).to(headlines[i - 1], { opacity: 0, duration: 2 }, at);
+					at);
 			}
 		});
 
 		tl.addLabel('allOn', `city${cities.length - 1}+=${BEAT}`)
 			.to(
-				[...labels, ...headlines, ...ownerLayers, ...parcelLayers],
+				[...labels, ...ownerLayers, ...parcelLayers],
 				{ opacity: 1, duration: 3 },
 				'allOn'
 			)
@@ -180,12 +178,6 @@
 			</p>
 		</div>
 	</div>
-
-	<!-- <p class="city-headline">
-		{#each cities as city, i (city.id)}
-			<span style="color: {city.color}" bind:this={headlines[i]}>{city.name}</span>
-		{/each}
-	</p> -->
 
 	<div class="cell parcel-cell" bind:this={parcelCell}>
 		<p class="map-label map-label-parcel">Where they bought parcels</p>
@@ -344,10 +336,6 @@
 		box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
 	}
 
-	/* .city-headline {
-		display: none;
-	} */
-
 	.layer {
 		position: absolute;
 		inset: 0;
@@ -394,7 +382,6 @@
 		.wrapper {
 			grid-template:
 				'subhead' auto
-				/* 'headline' auto */
 				'owner' 1fr
 				'parcel' 1fr / minmax(0, 1fr);
 		}
@@ -406,25 +393,6 @@
 			font-size: clamp(0.8rem, 1.4vh, 0.9rem);
 			z-index: 3;
 		}
-		/* .city-label { display: none; } */
-		/* .city-headline {
-			grid-area: headline;
-			position: relative;
-			display: block;
-			margin: 0;
-			height: 1.6em;
-			font-family: 'Host Grotesk', sans-serif;
-			font-size: 1.15rem;
-			font-weight: 600;
-			line-height: 1.6;
-			text-align: center;
-		}
-		.city-headline span {
-			position: absolute;
-			inset: 0;
-			opacity: 0;
-			white-space: nowrap;
-		} */
 	}
 
 	@media (prefers-reduced-motion: reduce) {

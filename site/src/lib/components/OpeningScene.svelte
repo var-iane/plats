@@ -102,20 +102,6 @@
 			.to(platMap, { opacity: 1, duration: 6 }, 'contentRises+=3')
 			.to(vintageMap, { opacity: 0, duration: 6 }, 'contentRises+=3');
 
-		// DEBUGGING OPACITY 1
-		const t0 = performance.now();
-		const log = (msg) => console.log(`${(performance.now() - t0).toFixed(0)}ms  ${msg}`);
-
-		ScrollTrigger.addEventListener('refreshInit', () => log('refresh start'));
-		ScrollTrigger.addEventListener('refresh', () => log('refresh end'));
-		window.addEventListener('load', () => log('window load'));
-
-		new MutationObserver(() => {
-			if (cap1.style.opacity === '1') {
-				log(`cap1 → 1 | scrollY ${Math.round(scrollY)} | progress ${tl.progress().toFixed(3)}`);
-			}
-		}).observe(cap1, { attributes: true, attributeFilter: ['style'] });
-
 		return () => {
 			tl.scrollTrigger.kill();
 			tl.kill();
@@ -285,6 +271,10 @@
 		width: fit-content;
 		/* transform: translate(-50%); */
 		z-index: 5;
+	}
+
+	p {
+		margin: 0 0 0.5rem 0;
 	}
 
 	h1 {

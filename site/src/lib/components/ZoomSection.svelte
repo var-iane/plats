@@ -42,15 +42,16 @@
 			How did these owner enclaves emerge before anyone had even stepped foot in Horizon City?
 		</p>
 		<p>
-			Sales reps were given a limited batch of lots to sell at a time — say, certain blocks within a specific unit of a subdivision. Horizon had sales offices across the U.S. and abroad, so a rep's territory influenced which customers could buy where.
+			As it turns out, sales reps were given a limited batch of lots to sell at a time — say, certain blocks within a specific unit of a subdivision. Because Horizon had sales offices across the U.S. and abroad, a rep's territory determined which customers could buy where.
 		</p>
 		<p>
 			At sales dinner parties, reps were known to open envelopes ("and here are tonight's lots!")
-			and warn attendees that these choice parcels could be gone by morning, driving demand for that particular selection of inventory.
+			and warn attendees that these choice parcels could be gone by morning, manufacturing demand for that selection of inventory.
 		</p>
 		<p>
 			This is the likeliest explanation for what's visible in the ownership data: pockets of buyers from the same place, a mini-Minneapolis in one unit, a New New York in the next.
 		</p>
+		<p>Let's zoom in on some of these enclaves.</p>
 	</div>
 
 	<div class="examples" bind:this={examples}>
@@ -59,6 +60,8 @@
 				<img
 					class="locator"
 					src={`${base}/images/zooms/shadow-ridge.png`}
+					width="300"
+					height="240"
 					alt="Location of Shadow Ridge subdivision"
 				/>
 				<h3>Shadow Ridge<br />subdivision</h3>
@@ -68,6 +71,8 @@
 				<img
 					class="zoom shadow-ridge-zoom"
 					src={`${base}/images/zooms/subdivision-enclaves_shadow-ridge.png`}
+					width="495"
+					height="592"
 					alt="Parcels in Shadow Ridge colored by owner residence"
 				/>
 			</div>
@@ -90,6 +95,8 @@
 				<img
 					class="locator"
 					src={`${base}/images/zooms/mountain-vista.png`}
+					width="300"
+					height="240"
 					alt="Location of Mountain Vista subdivision"
 				/>
 				<h3>Mountain Vista<br />subdivision</h3>
@@ -98,6 +105,8 @@
 				<img
 					class="zoom mountain-vista-zoom"
 					src={`${base}/images/zooms/subdivision-enclaves_mountain-vista.png`}
+					width="173"
+					height="414" 
 					alt="Parcels in Mountain Vista colored by owner residence"
 				/>
 			</div>
@@ -120,6 +129,8 @@
 				<img
 					class="locator"
 					src={`${base}/images/zooms/horizon-city-estates.png`}
+					width="300"
+					height="240"
 					alt="Location of Horizon City Estates subdivision"
 				/>
 				<h3>Horizon City Estates<br />subdivision</h3>
@@ -129,6 +140,8 @@
 				<img
 					class="zoom horizon-city-estates-zoom"
 					src={`${base}/images/zooms/subdivision-enclaves_horizon-city-estates.png`}
+					width="1094"
+					height="925"
 					alt="Parcels in Horizon City Estates colored by owner residence"
 				/>
 			</div>
@@ -227,6 +240,7 @@
 	.locator {
 		display: block;
 		width: 100px;
+		height: auto;
 		flex-shrink: 0;
 		/* border: 1px solid black; */
 	}
