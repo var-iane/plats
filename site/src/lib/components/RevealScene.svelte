@@ -97,12 +97,12 @@
 			<div class="caption" bind:this={cap4}>
 				<p>The company didn't bother to expand utilities or pave the rest of the roads, so <span style="color: #525263; font-weight: bold;">90,000 lots</span> have never been developed.</p> <p>They're each still owned by someone, somewhere.</p>
 			</div>
-			<p class="caption" bind:this={cap5}>
-				This is Horizon City today.
-			</p>
-			<p class="caption" bind:this={cap6}>
-				The streets are still there, <a href="https://maps.app.goo.gl/8kTxbjs78PqrMZ1K9" target="_blank">etched</a> into the dirt.
-			</p>
+			<div class="caption" bind:this={cap5}>
+				<p>This is Horizon City today.</p>
+			</div>
+			<div class="caption" bind:this={cap6}>
+				<p>The streets are still there, <a href="https://maps.app.goo.gl/8kTxbjs78PqrMZ1K9" target="_blank">etched</a> into the dirt.</p>
+			</div>
 		</div>
 		<div class="map" bind:this={map}>
 			<img bind:this={satellite} src={`${base}/images/fullmap/satellite-esri.jpeg`} alt="" class="layer">

@@ -144,36 +144,45 @@
 			<img bind:this={platMap} src={`${base}/images/opening/platmap.png`} alt="" class="layer" />
 		</div>
 		<div class="caption-box" bind:this={captionBox}>
-			<p class="caption" bind:this={cap1}>
-				In the 1960s, a company called Horizon Corporation acquired a stretch of Chihuahuan
-				desert east of El Paso, Texas.
-			</p>
-			<p class="caption" bind:this={cap2}>
-				It split it into <span style="font-weight: 500">subdivisions</span>...
-			</p>
-			<p class="caption" bind:this={cap3}>
-				split those into <span style="font-weight: 500">hundreds of units</span>...
-			</p>
-			<p class="caption" bind:this={cap4}>
-				and those into <span style="font-weight: 500">thousands of lots</span>.
-			</p>
-			<p class="caption" bind:this={cap5}>
-				It bulldozed an <span style="font-weight: 500"
-					>entire network of suburban streets </span
-				> into the desert scrub.
-			</p>
-			<p class="caption" bind:this={cap6}>
-				Then came the marketing. <br><br>Glossy ads pitched "Horizon City" as a wise investment, a chance to own profitable land in
-				the booming Southwest.
-			</p>
-			<p class="caption" bind:this={cap7}>
-				Sales reps went door-to-door and hosted dinner parties, targeting buyers who lived <span
-					style="font-weight: 500">too far away to see for themselves</span
-				>.
-			</p>
-			<p class="caption" bind:this={cap8}>
-				Over 100,000 parcels were sold to nearly 40,000 people.
-			</p>
+			<div class="caption" bind:this={cap1}>
+				<p>
+					In the 1960s, a company called Horizon Corporation acquired a stretch of Chihuahuan
+					desert east of El Paso, Texas.
+				</p>
+			</div>
+			<div class="caption" bind:this={cap2}>
+				<p>It split it into <span style="font-weight: 500">subdivisions</span>...</p>
+			</div>
+			<div class="caption" bind:this={cap3}>
+				<p>split those into <span style="font-weight: 500">hundreds of units</span>...</p>
+			</div>
+			<div class="caption" bind:this={cap4}>
+				<p>and those into <span style="font-weight: 500">thousands of lots</span>.</p>
+			</div>
+			<div class="caption" bind:this={cap5}>
+				<p>
+					It bulldozed an <span style="font-weight: 500"
+						>entire network of suburban streets </span
+					> into the desert scrub.
+				</p>
+			</div>
+			<div class="caption" bind:this={cap6}>
+				<p>Then came the marketing.</p> 
+				<p>
+					Glossy ads pitched "Horizon City" as a wise investment, a chance to own profitable land in
+					the booming Southwest.
+				</p>
+			</div>
+			<div class="caption" bind:this={cap7}>
+				<p>
+					Sales reps went door-to-door and hosted dinner parties, targeting buyers who lived <span
+						style="font-weight: 500">too far away to see for themselves</span
+					>.
+				</p>
+			</div>
+			<div class="caption" bind:this={cap8}>
+				<p>Over 100,000 parcels were sold to nearly 40,000 people.</p>
+			</div>
 		</div>
 		<div class="opening" bind:this={opening}>
 			<h1 bind:this={title}>Phantom<br />Plats:</h1>
@@ -275,6 +284,7 @@
 
 	p {
 		margin: 0 0 0.5rem 0;
+		text-wrap: balance;
 	}
 
 	h1 {
