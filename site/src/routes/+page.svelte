@@ -9,6 +9,19 @@
 
 	onMount(() => {
 		ScrollTrigger.refresh();
+
+		let timer;
+		const onResize = () => {
+			if (window.scrollY > 10) return;
+			clearTimeout(timer);
+			timer = setTimeout(() => ScrollTrigger.refresh(), 150);
+		};
+		window.addEventListener('resize', onResize);
+
+		return () => {
+			window.removeEventListener('resize', onResize);
+			clearTimeout(timer);
+		};
 	});
 </script>
 
