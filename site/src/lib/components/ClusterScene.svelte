@@ -105,7 +105,7 @@
 				'international'
 			)
 			.to([subhead3, internationalParcels, internationalNote], { opacity: 1, duration: 2 }, 'international+=2')
-			.to({}, { duration: 12 });
+			.to({}, { duration: 16 });
 
 		return () => {
 			tl.scrollTrigger?.kill();
@@ -174,7 +174,7 @@
 			{/each}
 
 			<p class="international-note" bind:this={internationalNote}>
-				<span style="color: #ff6b5a">Military stations overseas, Guam, Germany, Japan, Mexico, Australia...</span>
+				<span style="color: #ff6b5a"><span style="font-weight: 500">All over the globe:</span><br>Military stations overseas, Guam, Germany, Japan, Mexico, Australia...</span>
 			</p>
 		</div>
 	</div>

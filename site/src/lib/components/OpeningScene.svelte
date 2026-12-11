@@ -167,7 +167,8 @@
 				</p>
 			</div>
 			<div class="caption" bind:this={cap6}>
-				<p>Then came the marketing.</p> 
+				<p><span style="font-weight: 500"
+						>Then came the marketing.</span></p> 
 				<p>
 					Glossy ads pitched "Horizon City" as a wise investment, a chance to own profitable land in
 					the booming Southwest.

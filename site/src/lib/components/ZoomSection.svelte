@@ -24,8 +24,8 @@
 		// tl.from([intro, examples], { opacity: 0, duration: 2 }, 0)
 		// .to({}, { duration: 10 });
 
-		tl.from([intro], { opacity: 0, duration: 2 }, 0)
-		.to({}, { duration: 8 })
+		tl.from(intro, { opacity: 0, duration: 2 }, 0)
+		.to({}, { duration: 6 })
 		.fromTo(examples, { opacity: 0 }, { opacity: 1, duration: 2 });
 
 		return () => {
