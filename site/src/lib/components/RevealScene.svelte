@@ -4,11 +4,10 @@
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 	gsap.registerPlugin(ScrollTrigger);
-	ScrollTrigger.config({ ignoreMobileResize: true });
 
 	let pinnedWrapper;
 	let map, soldParcels, text, units, water, buildings, unbuiltParcels, roads, roadsWhite, satellite, codeLink;
-	let cap0, cap1, cap2, cap3, cap4, cap5, cap6, cap7;
+	let cap0, cap1, cap2, cap3, cap4, cap5, cap6;
 
 	onMount(() => {
 		const tl = gsap.timeline({
@@ -19,7 +18,7 @@
 				pin: true,
 				scrub: 1,
 				anticipatePin: 1,
-				invalidateOnRefresh: true,
+				// invalidateOnRefresh: true,
 				// markers: true,
 			}
 		});
@@ -69,7 +68,8 @@
 			// .add('endTitle', 'lastBeat+=20')
 			// .to(map, { y: '-100vh', duration: 15, ease: 'power1.in' }, 'endTitle+=5')
 			// .fromTo(title, { y: '70vh' }, { y: '-150vh', duration: 15, ease: 'power1.in' }, 'endTitle')
-			.to(codeLink, { opacity: 1, duration: 2 }, 'lastBeat+=20');
+			.to(codeLink, { opacity: 1, duration: 2 }, 'lastBeat+=16')
+			.to({}, { duration: 4});
 
 		return () => { 
 			tl.scrollTrigger.kill();

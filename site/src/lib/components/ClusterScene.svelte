@@ -4,7 +4,6 @@
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 	gsap.registerPlugin(ScrollTrigger);
-	ScrollTrigger.config({ ignoreMobileResize: true });
 
 	const cities = [
 		{ id: 'nyc', name: 'New York City', color: '#ffa100', x: 94.0, y: 33.1, anchor: 'right' },
@@ -395,10 +394,4 @@
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.layer,
-		.city-label {
-			opacity: 1;
-		}
-	}
 </style>

@@ -4,7 +4,6 @@
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 	gsap.registerPlugin(ScrollTrigger);
-	ScrollTrigger.config({ ignoreMobileResize: true });
 
 	let pinnedWrapper, contentContainer, captionBox;
 	let map, areaMap, subdivisions, lots, parcels, roads, platMap, vintageMap;
@@ -101,6 +100,8 @@
 			)
 			.to(platMap, { opacity: 1, duration: 6 }, 'contentRises+=3')
 			.to(vintageMap, { opacity: 0, duration: 6 }, 'contentRises+=3');
+		
+		gsap.set(opening, { visibility: 'visible' });
 
 		return () => {
 			tl.scrollTrigger.kill();
@@ -281,6 +282,7 @@
 		width: fit-content;
 		/* transform: translate(-50%); */
 		z-index: 5;
+		visibility: hidden;
 	}
 
 	p {

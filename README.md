@@ -17,9 +17,9 @@ _Parcels_: El Paso County data from [Regrid](https://regrid.com/)'s Data with Pu
 
 _Building footprints_: Overture Maps via `city2graph`
 
-_Roads_: ESRI (had the most comprehensive network of platted/unpaved roads compared to TIGER/Line or Overture)
+_Roads_: ESRI (most comprehensive network of platted/unpaved roads compared to TIGER/Line or Overture)
 
-_Satellite imagery_: ESRI
+_Satellite imagery_: ESRI, Google Maps
 
 ## Parcel and owner analysis
 ### Parcel set

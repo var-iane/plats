@@ -5,7 +5,11 @@
 	import RevealScene from '$lib/components/RevealScene.svelte';
 
 	import { onMount } from 'svelte';
+	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	gsap.registerPlugin(ScrollTrigger);
+	ScrollTrigger.config({ ignoreMobileResize: true });
 
 	onMount(() => {
 		ScrollTrigger.refresh();
