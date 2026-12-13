@@ -35,7 +35,7 @@ To determine geographic clusters of owner residences, I used DBSCAN clustering o
 
 ## Map design and references
 ### Subdivision and unit map
-I used the HCIA's [raster unit map](https://static1.squarespace.com/static/5bae636ee8ba44ab215d2340/t/5bb3cd6a652dea9d64f16cf8/1538510190046/Overview.jpg) to create a geographically accurate map of the subdivisions and units. Georeferencing this image in QGIS wasn't able to resolve which unit each parcel fell in, so I hand-traced the individual units in Concepts (iPad vector software) and edited the boundaries in Illustrator, overlaying the road network and parcel shapes as a guideline for the correct boundaries.
+I used the HCIA's [raster unit map](https://static1.squarespace.com/static/5bae636ee8ba44ab215d2340/t/5bb3cd6a652dea9d64f16cf8/1538510190046/Overview.jpg) to create a geographically accurate vector map of the subdivisions and units. Georeferencing this image in QGIS wasn't able to resolve which unit each parcel fell in, so I hand-traced the individual units and edited the boundaries in Illustrator, overlaying the road network and parcel shapes as a guideline for the correct boundaries.
 
 ### Vintage marketing map
 Designed in Illustrator to mimic the style of a real Horizon City ad from [this reddit post](https://www.reddit.com/r/ElPaso/comments/1i3zz76/ghost_lots_of_horizon_city/), using [Advercase font](https://indieground.net/product/advercase-font/). Thanks to the OP for sharing the ad and heavily inspiring the aesthetic!
